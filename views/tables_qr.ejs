@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tables & QR | <%= cafe.name %></title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f4ef;
+            color: #35271f;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #35271f;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #897a6c;
+        }
+
+        .add-box {
+            background: white;
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 25px rgba(70, 45, 25, 0.04);
+        }
+
+        .add-box h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            padding: 14px 16px;
+            border: 1px solid #e5ddd3;
+            border-radius: 12px;
+            font-size: 15px;
+            flex: 1;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #9b7655;
+        }
+
+        button {
+            border: none;
+            padding: 14px 22px;
+            border-radius: 12px;
+            background: #60442f;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #473020;
+        }
+
+        .flash {
+            background: #f1e5d5;
+            color: #60442f;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .table-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(70, 45, 25, 0.04);
+        }
+
+        .table-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .table-status {
+            display: inline-block;
+            background: #e8f1e5;
+            color: #53744a;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .qr-placeholder {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 15px;
+            border: 2px dashed #ded3c5;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a08d7a;
+            background: #faf8f5;
+            font-size: 14px;
+        }
+
+        .qr-note {
+            font-size: 13px;
+            color: #948577;
+            margin-bottom: 10px;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 20px;
+            text-align: center;
+            color: #8c7d6d;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="brand"><%= cafe.name %> ☕</div>
+        <a href="/cafe/<%= encodeURIComponent(cafe_slug) %>/admin" class="back-btn">
+            ← Admin Dashboard
+        </a>
+    </div>
+
+    <div class="heading">
+        <h1>Tables & QR Codes</h1>
+        <p>Manage your café tables and create QR ordering access.</p>
+    </div>
+
+    <% const messages = getFlashedMessages(); %>
+    <% for (const message of messages) { %>
+        <div class="flash"><%= message %></div>
+    <% } %>
+
+    <div class="add-box">
+        <h2>＋ Add New Table</h2>
+
+        <form method="POST">
+            <div class="form-row">
+                <input
+                    type="number"
+                    name="table_number"
+                    placeholder="Enter table number (e.g. 11)"
+                    min="1"
+                    required
+                >
+                <button type="submit">Add Table</button>
+            </div>
+        </form>
+    </div>
+
+    <h2 class="section-title">Your Tables (<%= tables.length %>)</h2>
+
+    <% if (tables && tables.length) { %>
+        <div class="table-grid">
+
+            <% for (const table of tables) { %>
+                <div class="table-card">
+
+                    <div class="table-number">
+                        Table <%= table.table_number %>
+                    </div>
+
+                    <% if (table.is_active) { %>
+                        <span class="table-status">Active</span>
+                    <% } else { %>
+                        <span class="table-status" style="background:#f5e5e2;color:#a04e42;">
+                            Inactive
+                        </span>
+                    <% } %>
+
+                    <div class="qr-placeholder">
+    <img
+        src="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/tables/qr/<%= table.id %>.png"
+        alt="QR Code for Table <%= table.table_number %>"
+        style="width: 100%; height: 100%; object-fit: contain;"
+    >
+</div>
+
+<a
+    href="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/tables/qr/<%= table.id %>.png"
+    download="<%= cafe_slug %>-table-<%= table.table_number %>-qr.png"
+    style="
+        display: inline-block;
+        background: #60442f;
+        color: white;
+        text-decoration: none;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 10px 0;
+    "
+>
+    ↓ Download QR
+</a>
+
+                    <p class="qr-note">
+                        QR code will open your customer menu.
+                    </p>
+
+                </div>
+            <% } %>
+
+        </div>
+    <% } else { %>
+        <div class="empty-state">
+            <h3>No tables added yet ☕</h3>
+            <p>Add your first table using the form above.</p>
+        </div>
+    <% } %>
+
+</div>
+
+</body>
+</html>

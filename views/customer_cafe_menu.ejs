@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= cafe.name %> · Dineli QR Menu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --ivory: #FAF6F0;
+    --cream: #F3ECE2;
+    --paper: #FFFDF9;
+    --espresso: #241610;
+    --chocolate: #3A2419;
+    --roast: #5A3D2E;
+    --beige: #E5D9C8;
+    --gold: #B89152;
+    --gold-soft: #DFC89F;
+    --shadow: 0 16px 40px rgba(36, 22, 16, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--espresso);
+    font-family: "DM Sans", sans-serif;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.page {
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 24px 120px;
+}
+
+.navbar {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--beige);
+    gap: 12px;
+}
+
+.brand {
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.brand small {
+    display: block;
+    font: 600 10px "DM Sans", sans-serif;
+    color: var(--gold);
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--espresso);
+    background: var(--cream);
+    border: 1px solid var(--beige);
+    border-radius: 10px;
+    padding: 9px 14px;
+}
+
+.feedback-trigger {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--espresso);
+    background: var(--paper);
+    border: 1px solid var(--beige);
+    border-radius: 10px;
+    padding: 9px 14px;
+}
+.feedback-trigger:hover { background: var(--cream); }
+
+.hero {
+    margin: 26px 0 0;
+    min-height: 390px;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 52px;
+    background:
+        linear-gradient(90deg, rgba(36, 22, 16, 0.92), rgba(36, 22, 16, 0.65) 58%, rgba(36, 22, 16, 0.2)),
+        url("/assets/images/cafe_hero_banner_1796992971844.jpg");
+    background-size: cover;
+    background-position: center;
+    color: var(--ivory);
+}
+
+.hero-content { position: relative; max-width: 560px; }
+
+.hero-kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.8px;
+    color: var(--gold-soft);
+    font-weight: 700;
+}
+
+.hero h1 {
+    font: 500 clamp(36px, 5.5vw, 60px)/1.08 "Playfair Display", serif;
+    margin: 14px 0;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgba(250, 246, 240, 0.85);
+    max-width: 440px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold-soft);
+    color: var(--espresso);
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 18px;
+    border: 0;
+}
+.hero-button:hover { background: var(--ivory); }
+
+/* LIVE ORDER TRACKER BANNER */
+.tracker-card {
+    display: none;
+    margin-top: 22px;
+    background: var(--espresso);
+    color: var(--ivory);
+    border-radius: 18px;
+    padding: 20px 24px;
+}
+.tracker-card.show { display: block; }
+.tracker-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.tracker-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+}
+.tracker-step {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    color: rgba(250, 246, 240, 0.6);
+}
+.tracker-step.active {
+    background: var(--gold);
+    color: var(--espresso);
+}
+
+.menu-section { padding-top: 48px; }
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.section-top h2 {
+    font: 600 38px "Playfair Display", serif;
+    margin: 0;
+}
+
+.section-top p {
+    color: var(--roast);
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+.search-box { width: 280px; }
+.search-box input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--beige);
+    background: var(--paper);
+    outline: none;
+    font-size: 13px;
+}
+.search-box input:focus { border-color: var(--gold); }
+
+.category-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 22px;
+    scrollbar-width: none;
+}
+.category-bar::-webkit-scrollbar { display: none; }
+
+.category-btn {
+    border: 1px solid var(--beige);
+    color: var(--roast);
+    background: var(--paper);
+    padding: 9px 16px;
+    border-radius: 10px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+}
+.category-btn:hover, .category-btn.active {
+    background: var(--espresso);
+    border-color: var(--espresso);
+    color: var(--ivory);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.menu-card {
+    background: var(--paper);
+    border: 1px solid var(--beige);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform .2s, box-shadow .2s;
+}
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.item-image {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+}
+.item-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #F3ECE2, #E5D9C8);
+    color: var(--roast);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.badge-row {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 6px;
+}
+.badge {
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    background: rgba(36, 22, 16, 0.9);
+    color: var(--gold-soft);
+}
+
+.item-content { padding: 18px 20px 20px; }
+
+.item-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+.diet-tag {
+    border: 1px solid var(--beige);
+    border-radius: 5px;
+    padding: 2px 6px;
+    color: var(--roast);
+}
+
+.item-name {
+    font: 600 21px "Playfair Display", serif;
+    margin: 0;
+}
+
+.item-sub {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.item-description {
+    color: var(--roast);
+    font-size: 12.5px;
+    line-height: 1.65;
+    min-height: 38px;
+    margin: 8px 0 12px;
+}
+
+.item-allergens {
+    font-size: 11px;
+    color: #8C3D30;
+    margin-bottom: 10px;
+}
+
+.variant-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.variant-chip {
+    border: 1px solid var(--beige);
+    background: var(--ivory);
+    color: var(--espresso);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.variant-chip.active {
+    background: var(--espresso);
+    border-color: var(--espresso);
+    color: var(--ivory);
+}
+
+.item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.item-price {
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.add-btn {
+    border: 0;
+    background: var(--espresso);
+    color: var(--ivory);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.add-btn:hover { background: var(--chocolate); }
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border: 1px solid var(--beige);
+    padding: 4px 6px;
+    border-radius: 10px;
+}
+.quantity-control button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: var(--paper);
+    color: var(--espresso);
+    border-radius: 7px;
+    font-weight: 700;
+}
+.quantity-control span { min-width: 18px; text-align: center; font-size: 13px; font-weight: 700; }
+
+.cart-bar {
+    position: fixed;
+    z-index: 50;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(640px, calc(100% - 28px));
+    background: var(--espresso);
+    color: var(--ivory);
+    border-radius: 16px;
+    padding: 13px 18px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 18px 45px rgba(36, 22, 16, 0.28);
+}
+.view-cart-btn {
+    border: 0;
+    background: var(--gold-soft);
+    color: var(--espresso);
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    justify-content: flex-end;
+    background: rgba(36, 22, 16, 0.58);
+    backdrop-filter: blur(3px);
+}
+.overlay.show { display: flex; }
+
+.cart-panel {
+    width: min(460px, 100%);
+    height: 100%;
+    overflow-y: auto;
+    background: var(--ivory);
+    padding: 26px;
+}
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--beige);
+}
+.cart-header h2 { font: 600 26px "Playfair Display", serif; margin: 0; }
+.close-cart {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--beige);
+    background: var(--paper);
+    font-size: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--beige);
+}
+.cart-item-controls { display: flex; align-items: center; gap: 8px; }
+.cart-item-controls button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--beige);
+    border-radius: 8px;
+    background: var(--paper);
+    font-weight: 700;
+}
+
+.form-group { margin-bottom: 13px; }
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--chocolate);
+    margin-bottom: 6px;
+}
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    border: 1px solid var(--beige);
+    border-radius: 10px;
+    padding: 11px 12px;
+    outline: none;
+    background: var(--paper);
+    font-size: 13px;
+}
+
+.bill {
+    background: var(--paper);
+    border: 1px solid var(--beige);
+    border-radius: 14px;
+    padding: 15px;
+    margin: 16px 0;
+}
+.bill-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--roast); margin: 6px 0; }
+.bill-total {
+    border-top: 1px solid var(--beige);
+    padding-top: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.place-order-btn {
+    width: 100%;
+    border: 0;
+    background: var(--espresso);
+    color: var(--ivory);
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: 700;
+}
+.place-order-btn:hover { background: var(--chocolate); }
+.place-order-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.order-message {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+.order-message.success { display: block; background: #E7F2E5; color: #2D522E; }
+.order-message.error { display: block; background: #F9E5E1; color: #8C3D30; }
+
+.footer {
+    text-align: center;
+    padding: 46px 10px 10px;
+    color: var(--roast);
+    font-size: 12px;
+}
+.footer strong { display: block; font: 20px "Playfair Display", serif; color: var(--espresso); margin-bottom: 4px; }
+
+@media(max-width: 950px) {
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { min-height: 340px; padding: 36px; }
+}
+@media(max-width: 620px) {
+    .page { padding: 0 16px 110px; }
+    .hero { min-height: 300px; padding: 26px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .search-box { width: 100%; }
+    .tracker-steps { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+    <nav class="navbar">
+        <div class="brand">
+            <%= cafe.name %>
+            <small>DINELI · SCAN. ORDER. REPEAT.</small>
+        </div>
+
+        <div class="nav-right">
+            <button type="button" class="feedback-trigger" onclick="openFeedback()">Rate Visit ★</button>
+            <div class="table-badge">Table <%= table.table_number %></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-kicker">Freshly Prepared · Table <%= table.table_number %></div>
+            <h1>Crafted slow,<br>served to your table.</h1>
+            <p>Browse our live kitchen menu, customize your order with notes, and track preparation in real time.</p>
+            <button class="hero-button" onclick="document.getElementById('menuSection').scrollIntoView({behavior:'smooth'})">
+                Explore Menu →
+            </button>
+        </div>
+    </section>
+
+    <section class="tracker-card" id="orderTracker">
+        <div class="tracker-top">
+            <div>
+                <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#DFC89F;font-weight:700;">Live Order Status</div>
+                <div style="font-family:'Playfair Display',serif;font-size:20px;margin-top:3px;" id="trackerTitle">Order #—</div>
+            </div>
+            <button type="button" onclick="openFeedback()" style="border:1px solid rgba(223,200,159,.4);background:transparent;color:#DFC89F;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600;">
+                Leave Feedback ★
+            </button>
+        </div>
+        <div class="tracker-steps">
+            <div class="tracker-step" data-step="new">1. Received</div>
+            <div class="tracker-step" data-step="preparing">2. Preparing</div>
+            <div class="tracker-step" data-step="ready">3. Ready</div>
+            <div class="tracker-step" data-step="served">4. Served</div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menuSection">
+        <div class="section-top">
+            <div>
+                <div class="eyebrow">From our kitchen</div>
+                <h2>Our Menu</h2>
+                <p>Select your dishes and send directly to the kitchen.</p>
+            </div>
+            <div class="search-box">
+                <input type="search" placeholder="Search dishes..." oninput="searchMenu(this.value)" aria-label="Search menu">
+            </div>
+        </div>
+
+        <div class="category-bar" id="categoryBar">
+            <button class="category-btn active" data-category="all" onclick="filterCategory('all',this)">All Menu</button>
+            <% for (const category of categories) { %>
+            <button class="category-btn" data-category="<%= category.id %>" onclick="filterCategory('<%= category.id %>',this)"><%= category.name %></button>
+            <% } %>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <footer class="footer">
+        <strong><%= cafe.name %></strong>
+        Powered by DINELI · Scan. Order. Repeat.
+    </footer>
+</div>
+
+<div class="cart-bar" id="cartBar">
+    <div>
+        <div style="font-size:11px;color:rgba(250,246,240,.7);"><span id="cartCount">0</span> item(s) selected</div>
+        <div style="font-size:17px;font-weight:700;" id="cartBarTotal"><%= cafe.currency %>0.00</div>
+    </div>
+    <button class="view-cart-btn" onclick="openCart()">Review Order →</button>
+</div>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay" onclick="if(event.target.id==='cartOverlay') closeCart()">
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="close-cart" onclick="closeCart()">×</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div style="border-top:1px solid var(--beige);padding-top:18px;">
+            <div class="form-group">
+                <label for="customerName">Name (optional)</label>
+                <input type="text" id="customerName" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label for="customerPhone">Phone (optional)</label>
+                <input type="tel" id="customerPhone" placeholder="Phone number">
+            </div>
+            <div class="form-group">
+                <label for="orderNotes">Special instructions</label>
+                <textarea id="orderNotes" rows="2" placeholder="Less sugar, extra hot, oat milk..."></textarea>
+            </div>
+
+            <div class="bill">
+                <div class="bill-row"><span>Subtotal</span><span id="subtotalValue"><%= cafe.currency %>0.00</span></div>
+                <div class="bill-row bill-total"><span>Total</span><span id="totalValue"><%= cafe.currency %>0.00</span></div>
+            </div>
+
+            <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()">Place Order</button>
+            <div class="order-message" id="orderMessage"></div>
+        </div>
+    </div>
+</div>
+
+<!-- GUEST FEEDBACK MODAL -->
+<div class="overlay" id="feedbackOverlay" onclick="if(event.target.id==='feedbackOverlay') closeFeedback()">
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h2>Share Your Experience</h2>
+            <button class="close-cart" onclick="closeFeedback()">×</button>
+        </div>
+
+        <form onsubmit="submitFeedback(event)" style="margin-top:18px;">
+            <div class="form-group">
+                <label for="fbName">Your Name</label>
+                <input type="text" id="fbName" placeholder="Guest">
+            </div>
+            <div class="form-group">
+                <label for="fbOverall">Overall Experience (1-5)</label>
+                <select id="fbOverall">
+                    <option value="5">5 — Exceptional</option>
+                    <option value="4">4 — Very Good</option>
+                    <option value="3">3 — Average</option>
+                    <option value="2">2 — Needs Attention</option>
+                    <option value="1">1 — Poor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="fbFood">Food &amp; Beverage Quality (1-5)</label>
+                <select id="fbFood">
+                    <option value="5">5 — Outstanding</option>
+                    <option value="4">4 — Good</option>
+                    <option value="3">3 — Average</option>
+                    <option value="2">2 — Below Average</option>
+                    <option value="1">1 — Poor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="fbService">Table Service Quality (1-5)</label>
+                <select id="fbService">
+                    <option value="5">5 — Prompt &amp; Warm</option>
+                    <option value="4">4 — Good</option>
+                    <option value="3">3 — Average</option>
+                    <option value="2">2 — Slow</option>
+                    <option value="1">1 — Poor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="fbComment">Written Feedback</label>
+                <textarea id="fbComment" rows="3" placeholder="Tell us what you loved or what we can improve..."></textarea>
+            </div>
+            <button class="place-order-btn" type="submit" id="fbSubmitBtn">Submit Feedback</button>
+            <div class="order-message" id="fbMessage"></div>
+        </form>
+    </div>
+</div>
+
+<script>
+const CAFE_SLUG = <%- JSON.stringify(cafe.slug) %>;
+const CAFE_NAME = <%- JSON.stringify(cafe.name) %>;
+const CURRENCY = <%- JSON.stringify(cafe.currency) %>;
+const TABLE_TOKEN = <%- JSON.stringify(table_token) %>;
+const TABLE_NUMBER = <%- JSON.stringify(table.table_number) %>;
+
+let currentMenuVersion = <%- JSON.stringify(typeof menu_version === 'number' ? menu_version : 1) %>;
+let CATEGORIES = <%- JSON.stringify(categories) %>;
+let MENU_ITEMS = <%- JSON.stringify(items) %>;
+
+const cart = {};
+const selectedVariants = {};
+const selectedAddons = {};
+let selectedCategory = "all";
+let searchQuery = "";
+let activeOrderId = null;
+let statusPollTimer = null;
+
+function getCartKey(itemId, variantName, addonList) {
+    const addonsKey = (addonList || []).slice().sort().join(",");
+    return `${itemId}__${variantName || ""}__${addonsKey}`;
+}
+
+function getEffectiveItemPrice(item) {
+    let price = Number(item.price) || 0;
+    const vName = selectedVariants[item.id];
+    if (vName && Array.isArray(item.variants)) {
+        const matched = item.variants.find(v => String(v.name || "") === vName);
+        if (matched && typeof matched.price === "number" && matched.price > 0) {
+            price = matched.price;
+        }
+    }
+    const chosenAddons = selectedAddons[item.id] || [];
+    if (chosenAddons.length && Array.isArray(item.addons)) {
+        for (const aName of chosenAddons) {
+            const matchedA = item.addons.find(a => String(a.name || "") === aName);
+            if (matchedA && typeof matchedA.price === "number" && matchedA.price > 0) {
+                price += matchedA.price;
+            }
+        }
+    }
+    return price;
+}
+
+function selectVariant(itemId, variantName) {
+    selectedVariants[itemId] = variantName;
+    renderMenuGrid();
+}
+
+function toggleAddon(itemId, addonName) {
+    const list = selectedAddons[itemId] ? [...selectedAddons[itemId]] : [];
+    const idx = list.indexOf(addonName);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.push(addonName);
+    selectedAddons[itemId] = list;
+    renderMenuGrid();
+}
+
+function renderCategoriesBar() {
+    const bar = document.getElementById("categoryBar");
+    if (!bar) return;
+    let html = `<button class="category-btn ${selectedCategory === 'all' ? 'active' : ''}" data-category="all" onclick="filterCategory('all',this)">All Menu</button>`;
+    for (const cat of CATEGORIES) {
+        const activeCls = String(selectedCategory) === String(cat.id) ? "active" : "";
+        html += `<button class="category-btn ${activeCls}" data-category="${cat.id}" onclick="filterCategory('${cat.id}',this)">${escapeHtml(cat.name)}</button>`;
+    }
+    bar.innerHTML = html;
+}
+
+function renderMenuGrid() {
+    const grid = document.getElementById("menuGrid");
+    if (!grid) return;
+
+    if (!MENU_ITEMS || !MENU_ITEMS.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px;background:var(--paper);border:1px dashed var(--beige);border-radius:18px;"><h3>Menu is being updated</h3><p style="color:var(--roast);font-size:13px;">Please check back shortly.</p></div>`;
+        return;
+    }
+
+    const catMap = {};
+    for (const c of CATEGORIES) catMap[c.id] = c.name;
+
+    grid.innerHTML = MENU_ITEMS.map(item => {
+        const variants = Array.isArray(item.variants) ? item.variants : [];
+        const addons = Array.isArray(item.addons) ? item.addons : [];
+        if (variants.length && !selectedVariants[item.id]) {
+            selectedVariants[item.id] = String(variants[0].name || "");
+        }
+        const activeVariant = selectedVariants[item.id] || "";
+        const activeAddons = selectedAddons[item.id] || [];
+        const displayPrice = getEffectiveItemPrice(item);
+        const cartKey = getCartKey(item.id, activeVariant, activeAddons);
+        const qty = cart[cartKey]?.quantity || 0;
+        const dietLabel = item.dietary_type === "non_veg" ? "Non-Veg" : item.dietary_type === "vegan" ? "Vegan" : "Veg";
+        const catLabel = catMap[item.category_id] || "Specials";
+
+        const metaParts = [catLabel];
+        if (item.subcategory) metaParts.push(item.subcategory);
+        metaParts.push(`${item.prep_time_minutes || 8}m`);
+
+        return `
+            <article class="menu-card"
+                data-item-id="${item.id}"
+                data-category="${item.category_id}"
+                data-name="${escapeHtml(String(item.name || '').toLowerCase())}">
+                <div>
+                    <div class="item-image">
+                        ${item.image_url
+                            ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy">`
+                            : `<div class="image-placeholder">${escapeHtml(CAFE_NAME)}</div>`
+                        }
+                        ${(item.is_bestseller || item.is_featured)
+                            ? `<div class="badge-row">${item.is_bestseller ? '<span class="badge">Bestseller</span>' : ''}${item.is_featured ? '<span class="badge">Featured</span>' : ''}</div>`
+                            : ''
+                        }
+                    </div>
+                    <div class="item-content">
+                        <div class="item-meta">
+                            <span>${escapeHtml(metaParts.join(" · "))}</span>
+                            <span class="diet-tag">${dietLabel}</span>
+                        </div>
+                        <h3 class="item-name">${escapeHtml(item.name)}</h3>
+                        ${item.portion_size ? `<div class="item-sub">Portion: ${escapeHtml(item.portion_size)}</div>` : ''}
+                        <p class="item-description">${escapeHtml(item.description || "Freshly prepared to order.")}</p>
+                        ${item.allergens ? `<div class="item-allergens">Allergens: ${escapeHtml(item.allergens)}</div>` : ''}
+                        ${variants.length ? `
+                            <div class="variant-row">
+                                ${variants.map(v => {
+                                    const vName = String(v.name || "");
+                                    const active = vName === activeVariant ? "active" : "";
+                                    const vPriceTag = typeof v.price === "number" && v.price > 0 ? ` · ${CURRENCY}${Number(v.price).toFixed(0)}` : "";
+                                    return `<button type="button" class="variant-chip ${active}" onclick="selectVariant(${item.id}, ${escapeHtml(JSON.stringify(vName))})">${escapeHtml(vName)}${vPriceTag}</button>`;
+                                }).join("")}
+                            </div>
+                        ` : ''}
+                        ${addons.length ? `
+                            <div class="variant-row">
+                                ${addons.map(a => {
+                                    const aName = String(a.name || "");
+                                    const active = activeAddons.includes(aName) ? "active" : "";
+                                    const aPriceTag = typeof a.price === "number" && a.price > 0 ? ` +${CURRENCY}${Number(a.price).toFixed(0)}` : "";
+                                    return `<button type="button" class="variant-chip ${active}" onclick="toggleAddon(${item.id}, ${escapeHtml(JSON.stringify(aName))})">+ ${escapeHtml(aName)}${aPriceTag}</button>`;
+                                }).join("")}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+                <div class="item-content" style="padding-top:0;">
+                    <div class="item-bottom">
+                        <div class="item-price">${CURRENCY}${Number(displayPrice).toFixed(0)}</div>
+                        <div id="controls-${item.id}">
+                            ${qty === 0
+                                ? `<button class="add-btn" onclick="addToCart(${item.id})">+ Add</button>`
+                                : `<div class="quantity-control"><button onclick="changeQuantity('${escapeHtml(cartKey)}',-1)">−</button><span>${qty}</span><button onclick="changeQuantity('${escapeHtml(cartKey)}',1)">+</button></div>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    applyFilters();
+}
+
+function addToCart(itemId) {
+    const item = MENU_ITEMS.find(i => i.id === Number(itemId));
+    if (!item) return;
+    const variant = selectedVariants[item.id] || "";
+    const addons = selectedAddons[item.id] ? [...selectedAddons[item.id]] : [];
+    const key = getCartKey(item.id, variant, addons);
+    const unitPrice = getEffectiveItemPrice(item);
+
+    if (!cart[key]) {
+        const suffixParts = [];
+        if (variant) suffixParts.push(variant);
+        if (addons.length) suffixParts.push(addons.map(a => `+${a}`).join(", "));
+        cart[key] = {
+            key,
+            item_id: Number(itemId),
+            name: item.name,
+            subtitle: suffixParts.join(" · "),
+            variant: variant || undefined,
+            addons: addons.length ? addons : undefined,
+            price: unitPrice,
+            quantity: 0
+        };
+    }
+    cart[key].quantity++;
+    updateCart();
+}
+
+function changeQuantity(cartKey, change) {
+    if (!cart[cartKey]) return;
+    cart[cartKey].quantity += change;
+    if (cart[cartKey].quantity <= 0) delete cart[cartKey];
+    updateCart();
+}
+
+function updateCart() {
+    const cartItems = Object.values(cart);
+    const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    document.getElementById("cartBar").style.display = count ? "flex" : "none";
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("cartBarTotal").textContent = `${CURRENCY}${total.toFixed(2)}`;
+    document.getElementById("subtotalValue").textContent = `${CURRENCY}${total.toFixed(2)}`;
+    document.getElementById("totalValue").textContent = `${CURRENCY}${total.toFixed(2)}`;
+    renderCartItems();
+    renderMenuGrid();
+}
+
+function renderCartItems() {
+    const container = document.getElementById("cartItems");
+    const cartItems = Object.values(cart);
+    if (!cartItems.length) {
+        container.innerHTML = `<div style="text-align:center;padding:34px 10px;color:var(--roast);font-size:13px;">Your order cart is empty.</div>`;
+        return;
+    }
+    container.innerHTML = cartItems.map(item => `
+        <div class="cart-item">
+            <div>
+                <div style="font-weight:700;font-size:14px;">${escapeHtml(item.name)}</div>
+                ${item.subtitle ? `<div style="color:var(--gold);font-size:11px;font-weight:600;margin-top:2px;">${escapeHtml(item.subtitle)}</div>` : ''}
+                <div style="color:var(--roast);font-size:12px;margin-top:3px;">${CURRENCY}${(item.price * item.quantity).toFixed(2)}</div>
+            </div>
+            <div class="cart-item-controls">
+                <button onclick="changeQuantity('${escapeHtml(item.key)}',-1)">−</button>
+                <span>${item.quantity}</span>
+                <button onclick="changeQuantity('${escapeHtml(item.key)}',1)">+</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function openCart() {
+    document.getElementById("cartOverlay").classList.add("show");
+    document.body.style.overflow = "hidden";
+    renderCartItems();
+}
+function closeCart() {
+    document.getElementById("cartOverlay").classList.remove("show");
+    document.body.style.overflow = "";
+}
+function openFeedback() {
+    document.getElementById("feedbackOverlay").classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+function closeFeedback() {
+    document.getElementById("feedbackOverlay").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function filterCategory(category, button) {
+    selectedCategory = String(category);
+    document.querySelectorAll(".category-btn").forEach(btn => btn.classList.remove("active"));
+    if (button) button.classList.add("active");
+    applyFilters();
+}
+function searchMenu(value) {
+    searchQuery = value.toLowerCase().trim();
+    applyFilters();
+}
+function applyFilters() {
+    document.querySelectorAll(".menu-card").forEach(card => {
+        const category = String(card.dataset.category);
+        const name = card.dataset.name || "";
+        card.style.display = (selectedCategory === "all" || category === selectedCategory) && (!searchQuery || name.includes(searchQuery)) ? "" : "none";
+    });
+}
+function escapeHtml(value) {
+    return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+}
+
+function startTracking(orderId, orderNumber) {
+    activeOrderId = orderId;
+    document.getElementById("orderTracker").classList.add("show");
+    document.getElementById("trackerTitle").textContent = `Order ${orderNumber}`;
+    if (statusPollTimer) clearInterval(statusPollTimer);
+    pollOrderStatus();
+    statusPollTimer = setInterval(pollOrderStatus, 5000);
+}
+
+async function pollOrderStatus() {
+    if (!activeOrderId) return;
+    try {
+        const res = await fetch(`/api/cafe/${encodeURIComponent(CAFE_SLUG)}/orders/${activeOrderId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const orderFlow = ["new", "preparing", "ready", "served"];
+        const currentIdx = orderFlow.indexOf(data.status);
+        document.querySelectorAll(".tracker-step").forEach((el, idx) => {
+            el.classList.toggle("active", idx <= currentIdx);
+        });
+    } catch (_) {}
+}
+
+async function syncLiveMenu() {
+    try {
+        const res = await fetch(`/api/cafe/${encodeURIComponent(CAFE_SLUG)}/menu-live`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.menuVersion === "number" && data.menuVersion !== currentMenuVersion) {
+            currentMenuVersion = data.menuVersion;
+            CATEGORIES = Array.isArray(data.categories) ? data.categories : CATEGORIES;
+            MENU_ITEMS = Array.isArray(data.items) ? data.items : MENU_ITEMS;
+            const validIds = new Set(MENU_ITEMS.map(i => i.id));
+            Object.keys(cart).forEach(k => {
+                if (!validIds.has(cart[k].item_id)) delete cart[k];
+            });
+            renderCategoriesBar();
+            updateCart();
+        }
+    } catch (_) {}
+}
+setInterval(syncLiveMenu, 15000);
+
+async function placeOrder() {
+    const cartItems = Object.values(cart);
+    if (!cartItems.length) {
+        showOrderMessage("Please add items to your cart first.", "error");
+        return;
+    }
+    const button = document.getElementById("placeOrderBtn");
+    button.disabled = true;
+    button.textContent = "Sending to kitchen...";
+
+    const payload = {
+        table_token: TABLE_TOKEN,
+        customer_name: document.getElementById("customerName").value.trim(),
+        customer_phone: document.getElementById("customerPhone").value.trim(),
+        notes: document.getElementById("orderNotes").value.trim(),
+        items: cartItems.map(item => ({
+            item_id: item.item_id,
+            quantity: item.quantity,
+            variant: item.variant,
+            addons: item.addons
+        }))
+    };
+
+    try {
+        const response = await fetch(`/api/cafe/${encodeURIComponent(CAFE_SLUG)}/orders`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not place order.");
+
+        showOrderMessage(`Order ${result.order_number} received by the kitchen.`, "success");
+        Object.keys(cart).forEach(key => delete cart[key]);
+        updateCart();
+        button.disabled = false;
+        button.textContent = "Place Another Order";
+        startTracking(result.order_id, result.order_number);
+    } catch (error) {
+        showOrderMessage(error.message || "Something went wrong.", "error");
+        button.disabled = false;
+        button.textContent = "Place Order";
+    }
+}
+
+function showOrderMessage(message, type) {
+    const box = document.getElementById("orderMessage");
+    box.textContent = message;
+    box.className = `order-message ${type}`;
+}
+
+async function submitFeedback(e) {
+    e.preventDefault();
+    const btn = document.getElementById("fbSubmitBtn");
+    const msg = document.getElementById("fbMessage");
+    btn.disabled = true;
+    try {
+        const res = await fetch(`/api/cafe/${encodeURIComponent(CAFE_SLUG)}/feedback`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                orderId: activeOrderId,
+                tableNumber: TABLE_NUMBER,
+                customerName: document.getElementById("fbName").value.trim() || document.getElementById("customerName").value.trim() || "Guest",
+                overallRating: Number(document.getElementById("fbOverall").value),
+                foodQuality: Number(document.getElementById("fbFood").value),
+                serviceQuality: Number(document.getElementById("fbService").value),
+                comment: document.getElementById("fbComment").value.trim()
+            })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Unable to submit feedback.");
+        msg.textContent = "Thank you for sharing your feedback!";
+        msg.className = "order-message success";
+    } catch (err) {
+        msg.textContent = err.message;
+        msg.className = "order-message error";
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+renderCategoriesBar();
+updateCart();
+</script>
+</body>
+</html>

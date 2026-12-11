@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | <%= cafe_name %></title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f4ed;
+            color: #35271e;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            background: #fff;
+            border: 1px solid #eee5dc;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(60, 40, 25, .08);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: #eee3d3;
+            font-size: 30px;
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            color: #98744e;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #928477;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e6ddd2;
+            border-radius: 12px;
+            background: #fcfaf7;
+            outline: none;
+            font: inherit;
+        }
+
+        input:focus {
+            border-color: #a47b50;
+            box-shadow: 0 0 0 3px rgba(164, 123, 80, .12);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 12px;
+            background: #493426;
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-btn:hover { background: #654a36; }
+
+        .error {
+            background: #fff0ed;
+            color: #9b3333;
+            border-radius: 11px;
+            padding: 13px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #a09589;
+        }
+
+        @media(max-width: 480px) {
+            .login-card { padding: 27px 22px; }
+            h1 { font-size: 29px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="login-card">
+
+    <div class="logo">☕</div>
+
+    <div class="brand">DINELI · <%= cafe_name %></div>
+
+    <h1>Kitchen &amp; Floor Login</h1>
+
+    <p class="subtitle">
+        Sign in with your assigned staff credentials to open the live kitchen queue.
+    </p>
+
+    <% if (error) { %>
+        <div class="error"><%= error %></div>
+    <% } %>
+
+    <form method="POST">
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your staff email"
+            required
+            autocomplete="username"
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+        >
+
+        <button type="submit" class="login-btn">
+            Sign In to Kitchen →
+        </button>
+    </form>
+
+    <div class="footer">
+        Secure staff access · <%= cafe_name %>
+    </div>
+
+</div>
+</body>
+</html>

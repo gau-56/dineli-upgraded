@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dineli | Table & QR Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f3ec;
+            color: #30231d;
+        }
+
+        header {
+            background: #302019;
+            color: #fffaf2;
+            padding: 24px 5%;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            color: #d9c7b7;
+            margin: 0 0 12px;
+        }
+
+        header a {
+            color: #e9d6c2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 22px;
+        }
+
+        .card {
+            background: #fffdf9;
+            padding: 26px;
+            border: 1px solid #eadfd2;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(48, 32, 25, .04);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            margin: 0 0 18px;
+            font-size: 23px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            max-width: 360px;
+            padding: 13px 14px;
+            border: 1px solid #dfd1c3;
+            border-radius: 9px;
+            font: inherit;
+            margin-bottom: 14px;
+            background: white;
+        }
+
+        button {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 18px;
+            background: #70452f;
+            color: white;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover { background: #523321; }
+
+        .table-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 20px;
+        }
+
+        .table-box {
+            background: #faf6ef;
+            border: 1px solid #e8d9c9;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .table-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .qr {
+            width: 190px;
+            max-width: 100%;
+            display: block;
+            margin: 18px auto;
+            padding: 9px;
+            background: white;
+            border: 1px solid #eee2d5;
+            border-radius: 10px;
+        }
+
+        .table-box p {
+            color: #79695d;
+            font-size: 13px;
+        }
+
+        .download {
+            display: inline-block;
+            background: #52634c;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 8px 0;
+        }
+
+        .delete {
+            background: #a94438;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .delete:hover { background: #84352d; }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 9px;
+            background: #edf4e9;
+            color: #365331;
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            color: #806f62;
+            padding: 15px 0;
+        }
+
+        .print-button { margin-top: 22px; }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px 14px; }
+            .card { padding: 19px; }
+        }
+
+        @media print {
+            header, .add-card, .delete, .download,
+            .print-button, .back-link {
+                display: none !important;
+            }
+
+            body { background: white; }
+
+            .container { padding: 0; }
+
+            .card {
+                border: 0;
+                box-shadow: none;
+            }
+
+            .table-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .table-box {
+                break-inside: avoid;
+                border: 1px solid #999;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Dineli | Table & QR Management</h1>
+    <p><%= cafe.name %></p>
+    <a class="back-link" href="/owner/dashboard">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <% const messages = getFlashedMessages(); %>
+    <% for (const message of messages) { %>
+        <div class="flash"><%= message %></div>
+    <% } %>
+
+    <div class="card add-card">
+        <h2>Add a New Table</h2>
+
+        <form method="POST"
+              action="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/tables">
+
+            <label for="table_number">Table Number</label>
+
+            <input
+                type="number"
+                id="table_number"
+                name="table_number"
+                placeholder="Enter table number"
+                min="1"
+                required
+            >
+
+            <button type="submit">+ Add Table</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Your Café Tables & QR Codes</h2>
+
+        <% if (tables && tables.length) { %>
+            <div class="table-grid">
+
+                <% for (const table of tables) { %>
+                    <div class="table-box">
+
+                        <h3>Table <%= table.table_number %></h3>
+
+                        <img
+                            class="qr"
+                            src="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/tables/qr/<%= table.id %>.png"
+                            alt="QR Code for Table <%= table.table_number %>"
+                        >
+
+                        <p>Scan this QR code to open the menu.</p>
+
+                        <a
+                            class="download"
+                            href="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/tables/qr/<%= table.id %>.png"
+                            download="<%= cafe_slug %>-table-<%= table.table_number %>-qr.png"
+                        >
+                            Download QR
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="/owner/tables/delete/<%= table.id %>"
+                            onsubmit="return confirm('Are you sure you want to delete this table?')"
+                        >
+                            <button class="delete" type="submit">
+                                Delete Table
+                            </button>
+                        </form>
+
+                    </div>
+                <% } %>
+
+            </div>
+
+            <button class="print-button" onclick="window.print()">
+                Print All Table QR Codes
+            </button>
+
+        <% } else { %>
+            <p class="empty">No tables added yet. Add your first table above.</p>
+        <% } %>
+    </div>
+
+</div>
+
+</body>
+</html>

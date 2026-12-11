@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management | Dineli</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f7f4ed;
+            color: #34251d;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 40px 24px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #76563c;
+            background: #fff;
+            border: 1px solid #e8dfd3;
+            padding: 11px 17px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading small {
+            color: #98744e;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 46px);
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #81756a;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #eee5da;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(63, 40, 22, .04);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .card-desc {
+            color: #918479;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 16px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e5ddd3;
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            background: #fcfaf7;
+        }
+
+        input:focus {
+            border-color: #a47b50;
+            box-shadow: 0 0 0 3px rgba(164, 123, 80, .1);
+        }
+
+        .add-btn {
+            margin-top: 22px;
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            background: #493426;
+            color: #fff;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #654a36;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            background: #f0e9df;
+        }
+
+        .flash.success {
+            color: #27633b;
+            background: #e7f5e9;
+        }
+
+        .flash.error {
+            color: #9b3333;
+            background: #fff0ed;
+        }
+
+        .staff-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .staff-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px;
+            border: 1px solid #eee7df;
+            border-radius: 15px;
+        }
+
+        .staff-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #eee4d6;
+            color: #715237;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .staff-name {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .staff-email {
+            font-size: 13px;
+            color: #92867b;
+            overflow-wrap: anywhere;
+        }
+
+        .staff-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status {
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 7px 10px;
+        }
+
+        .active {
+            background: #e6f4e8;
+            color: #327448;
+        }
+
+        .inactive {
+            background: #f3e7e5;
+            color: #984e47;
+        }
+
+        .toggle-btn {
+            border: 1px solid #e4ddd4;
+            background: #fff;
+            padding: 9px 12px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-btn:hover {
+            background: #f8f4ee;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px 15px;
+            color: #988c81;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        @media(max-width: 800px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 520px) {
+            .page {
+                padding: 22px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .staff-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .staff-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <div class="brand">Dineli <span style="font-size:13px;color:#98744e;">· Staff Management</span></div>
+        <a class="back" href="/cafe/<%= encodeURIComponent(cafe_slug) %>/admin">
+            ← Admin Dashboard
+        </a>
+    </div>
+
+    <div class="heading">
+        <small>Team & Access</small>
+        <h1>Staff Management</h1>
+        <p class="subtitle">Manage your café team and their account access.</p>
+    </div>
+
+    <% const messages = getFlashedMessages(true); %>
+    <% for (const item of messages) { %>
+        <div class="flash <%= item.category %>"><%= item.message %></div>
+    <% } %>
+
+    <div class="layout">
+
+        <!-- Add Staff Form -->
+        <div class="card">
+            <h2>Add Team Member</h2>
+            <p class="card-desc">Create a staff login account.</p>
+
+            <form method="POST">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter staff name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="staff@example.com" required>
+
+                <label for="password">Login Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Minimum 8 characters"
+                       minlength="8" required>
+
+                <button class="add-btn" type="submit">
+                    + Add Staff Member
+                </button>
+            </form>
+        </div>
+
+        <!-- Staff List -->
+        <div class="card">
+            <h2>Your Team</h2>
+            <p class="card-desc">
+                <%= staff_members.length %> staff account(s) registered
+            </p>
+
+            <% if (staff_members && staff_members.length) { %>
+                <div class="staff-list">
+
+                    <% for (const staff of staff_members) { %>
+                        <div class="staff-item">
+
+                            <div class="staff-info">
+                                <div class="avatar">
+                                    <%= (staff.name[0] || '?').toUpperCase() %>
+                                </div>
+
+                                <div>
+                                    <div class="staff-name">
+                                        <%= staff.name %>
+                                    </div>
+
+                                    <div class="staff-email">
+                                        <%= staff.email %>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="staff-right">
+                                <% if (staff.is_active) { %>
+                                    <span class="status active">Active</span>
+                                <% } else { %>
+                                    <span class="status inactive">Inactive</span>
+                                <% } %>
+
+                                <form method="POST"
+                                      action="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/staff/<%= staff.id %>/toggle">
+                                    <button class="toggle-btn" type="submit">
+                                        <% if (staff.is_active) { %>
+                                            Deactivate
+                                        <% } else { %>
+                                            Activate
+                                        <% } %>
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    <% } %>
+
+                </div>
+            <% } else { %>
+                <div class="empty">
+                    <div class="empty-icon">👥</div>
+                    <h3>No staff members yet</h3>
+                    <p>Add your first team member using the form.</p>
+                </div>
+            <% } %>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

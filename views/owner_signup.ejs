@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Café | QR Cafe</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #1e293b;
+            padding: 20px;
+        }
+
+        .signup-box {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #475569;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #1e293b;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #111827;
+            background: #ffffff;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #475569;
+        }
+
+        .footer a {
+            color: #4338ca;
+            font-weight: bold;
+        }
+
+        .message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="signup-box">
+    <h1>Register Your Café ☕</h1>
+    <p class="subtitle">Create your café account to start QR ordering</p>
+
+    <% const messages = getFlashedMessages(); %>
+    <% for (const message of messages) { %>
+        <div class="message"><%= message %></div>
+    <% } %>
+
+    <form method="POST">
+        <label>Café Name</label>
+        <input type="text" name="cafe_name" placeholder="Your café name" required>
+
+        <label>Owner Name</label>
+        <input type="text" name="owner_name" placeholder="Your full name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Minimum 8 characters" minlength="8" required>
+
+        <button type="submit">Create Café Account</button>
+    </form>
+
+    <div class="footer">
+        Already registered?
+        <a href="/owner/login">Login here</a>
+    </div>
+</div>
+
+</body>
+</html>

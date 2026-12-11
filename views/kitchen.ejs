@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DINELI Kitchen | <%= cafe %></title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #FAF6F0;
+      --cream: #F3ECE2;
+      --paper: #FFFDF9;
+      --espresso: #241610;
+      --chocolate: #3A2419;
+      --roast: #5A3D2E;
+      --beige: #E5D9C8;
+      --gold: #B89152;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--espresso);
+      font-family: "DM Sans", sans-serif;
+    }
+    .kitchen-topbar {
+      background: var(--espresso);
+      color: var(--ivory);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-area h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      margin: 0;
+      font-weight: 600;
+    }
+    .brand-area p {
+      margin: 3px 0 0;
+      color: #DFC89F;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .top-link {
+      text-decoration: none;
+      background: var(--chocolate);
+      border: 1px solid rgba(223, 200, 159, 0.3);
+      color: var(--ivory);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dashboard { padding: 24px 28px; max-width: 1520px; margin: auto; }
+    .notice-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #F9E5E1;
+      color: #8C3D30;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--beige);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .summary-label { color: var(--roast); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .summary-number { font-family: "Playfair Display", serif; font-size: 32px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .order-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .order-column { background: var(--cream); border: 1px solid var(--beige); border-radius: 16px; padding: 14px; min-height: 300px; }
+    .column-header { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 12px; border-bottom: 1px solid var(--beige); margin-bottom: 12px; }
+    .column-title { font-size: 14px; font-weight: 700; }
+    .column-count { background: var(--paper); border: 1px solid var(--beige); border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 700; }
+    .order-list { display: flex; flex-direction: column; gap: 12px; }
+    .ticket { background: var(--paper); border: 1px solid var(--beige); border-radius: 14px; padding: 16px; }
+    .ticket header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .ticket header strong { font-size: 16px; }
+    .ticket header span { font-size: 11px; color: var(--roast); }
+    .ticket ul { list-style: none; margin: 0; padding: 0; }
+    .ticket li { display: flex; gap: 8px; align-items: baseline; border-bottom: 1px solid var(--cream); padding: 8px 0; font-size: 13.5px; }
+    .ticket li:last-child { border-bottom: none; }
+    .qty { background: var(--cream); border: 1px solid var(--beige); color: var(--espresso); border-radius: 6px; padding: 2px 7px; font-size: 12px; font-weight: 700; }
+    .ordernote { background: #FFF5E6; border: 1px solid #E5D9C8; border-radius: 8px; padding: 8px 10px; color: var(--chocolate); font-size: 12px; margin-bottom: 10px; }
+    .acts { display: flex; gap: 8px; margin-top: 12px; }
+    .acts button { flex: 1; border: none; border-radius: 10px; padding: 11px 10px; background: var(--espresso); color: var(--ivory); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .acts .ghost { flex: 0 0 auto; background: #F5E9E6; color: #8C3D30; }
+    .empty, .empty-column { text-align: center; padding: 32px 14px; color: var(--roast); font-size: 13px; }
+    @media (max-width: 1000px) { .order-board, .summary-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="kitchen-topbar">
+    <div class="brand-area">
+      <h1>DINELI Kitchen Display</h1>
+      <p><%= cafe %> · Live Service Queue</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a class="top-link" href="/cafe/<%= encodeURIComponent(cafe_slug) %>/staff/logout">Sign Out</a>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <div id="kitchenError" class="notice-banner"></div>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">Incoming</div>
+          <div class="summary-number" id="newSummary">0</div>
+        </div>
+      </div>
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">Preparing</div>
+          <div class="summary-number" id="preparingSummary">0</div>
+        </div>
+      </div>
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">Ready to Serve</div>
+          <div class="summary-number" id="readySummary">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-board" id="board" data-currency="<%= currency %>" data-cafe-slug="<%= cafe_slug %>">
+      <div class="order-column">
+        <div class="column-header">
+          <div class="column-title">New Orders</div>
+          <span class="column-count" id="newCount">0</span>
+        </div>
+        <div class="order-list" id="newOrders"></div>
+      </div>
+
+      <div class="order-column">
+        <div class="column-header">
+          <div class="column-title">Preparing</div>
+          <span class="column-count" id="preparingCount">0</span>
+        </div>
+        <div class="order-list" id="preparingOrders"></div>
+      </div>
+
+      <div class="order-column">
+        <div class="column-header">
+          <div class="column-title">Ready</div>
+          <span class="column-count" id="readyCount">0</span>
+        </div>
+        <div class="order-list" id="readyOrders"></div>
+      </div>
+    </section>
+
+    <p id="empty" class="empty" hidden>No active orders in queue. Incoming QR orders appear automatically.</p>
+  </main>
+
+  <script src="/static/kitchen.js"></script>
+</body>
+</html>

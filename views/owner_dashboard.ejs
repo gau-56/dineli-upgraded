@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dineli | <%= cafe_name %></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f3ec;
+            color: #38251e;
+        }
+
+        .navbar {
+            background: #38251e;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #fffdf9;
+        }
+
+        .brand h2 {
+            margin: 0;
+            color: #fffaf2;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            letter-spacing: 1px;
+        }
+
+        .brand small {
+            color: #d9c6b3;
+            font-size: 12px;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #fffaf2;
+            border: 1px solid #92745f;
+            padding: 10px 19px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .logout:hover {
+            background: #654832;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 25px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            color: #a17b54;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 46px);
+            margin: 15px 0 10px;
+            color: #38251e;
+        }
+
+        .welcome p {
+            color: #89796d;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .cafe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eee4d7;
+            color: #715239;
+            padding: 10px 19px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .admin-wrapper {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .admin-card {
+            background: #fffdf9;
+            border: 1px solid #eadfd2;
+            border-radius: 22px;
+            padding: 42px 35px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(65, 43, 29, .07);
+            transition: .3s ease;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 50px rgba(65, 43, 29, .12);
+        }
+
+        .admin-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 23px;
+            border-radius: 22px;
+            background: #f1e8dc;
+            display: grid;
+            place-items: center;
+            font-size: 34px;
+        }
+
+        .admin-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin: 0 0 12px;
+            color: #38251e;
+        }
+
+        .admin-card p {
+            color: #89796d;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 390px;
+            margin: 0 auto 25px;
+        }
+
+        .admin-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: #432b20;
+            color: #fffaf2;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .admin-button:hover {
+            background: #65432f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 43, 32, .16);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 65px;
+            padding: 20px;
+            color: #a19487;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 14px 18px;
+            }
+
+            .container {
+                padding: 55px 18px;
+            }
+
+            .admin-card {
+                padding: 35px 22px;
+            }
+
+            .brand h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="brand">
+            <img
+                src="/static/img/dineli-logo.png"
+                alt="Dineli Logo"
+            >
+
+            <div>
+                <h2>Dineli</h2>
+                <small>Café Management Platform</small>
+            </div>
+        </div>
+
+        <a href="/owner/logout" class="logout">
+            Logout ↗
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <span class="eyebrow">OWNER WORKSPACE</span>
+
+            <h1>
+                Welcome, <%= session.user_name || 'Owner' %>!
+            </h1>
+
+            <p>
+                Your café operations, simplified.
+                Everything you need is inside your admin workspace.
+            </p>
+
+            <span class="cafe-badge">
+                ☕ <%= cafe_name %>
+            </span>
+
+        </section>
+
+        <section class="admin-wrapper">
+
+            <div class="admin-card">
+
+                <div class="admin-icon">⚙️</div>
+
+                <h2>Admin Dashboard</h2>
+
+                <p>
+                    Manage your café from one place.
+                    Control menus, tables, QR codes, staff,
+                    kitchen orders and business analytics.
+                </p>
+
+                <a
+                    href="/cafe/<%= encodeURIComponent(cafe_slug) %>/admin"
+                    class="admin-button"
+                >
+                    Open Admin Dashboard →
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Powered by Dineli · Scan. Order. Repeat.
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dineli | <%= cafe.name %> Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --espresso: #30231c;
+            --brown: #654832;
+            --caramel: #bd9368;
+            --cream: #f8f6f2;
+            --muted: #8b7b6c;
+            --border: #eee5dc;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--espresso);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            background: var(--espresso);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand img {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .brand h2 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .brand small {
+            display: block;
+            color: #d6c3b0;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            color: white;
+            border: 1px solid #806754;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .header-actions a:hover {
+            background: #513c2e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 38px 24px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            color: #a47a50;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 12px 0 8px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 30px 0 42px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 23px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            transition: .2s;
+        }
+
+        .stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(70,45,25,.06);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            background: #f5eee6;
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .stat h3 {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            margin: 0 0 6px;
+        }
+
+        .stat h2 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin: 0;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 25px;
+            transition: .25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 230px;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(70,45,25,.08);
+            border-color: #d9c4ae;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #f5eee6;
+            border-radius: 13px;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin: 0 0 9px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0 0 20px;
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            background: var(--brown);
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: var(--espresso);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding: 22px;
+            color: #a19487;
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media(max-width: 850px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .container {
+                padding: 28px 16px;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            header {
+                padding: 15px 18px;
+            }
+
+            .brand img {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="/static/img/dineli-logo.png"
+             alt="Dineli Logo">
+
+        <div>
+            <h2>Dineli</h2>
+            <small><%= cafe.name %> · Admin Dashboard</small>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <a href="/owner/dashboard">
+            ← Owner Dashboard
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <span class="tag">Café Administration</span>
+        <h1>Welcome to <%= cafe.name %></h1>
+        <p>Manage your café operations, orders and business performance in one place.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">🍽️</div>
+            <div>
+                <h3>Menu Items</h3>
+                <h2><%= menu_count %></h2>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🪑</div>
+            <div>
+                <h3>Registered Tables</h3>
+                <h2><%= table_count %></h2>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🧾</div>
+            <div>
+                <h3>Total Orders</h3>
+                <h2><%= order_count %></h2>
+            </div>
+        </div>
+
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Manage Your Café</h2>
+            <span>Your café tools, all in one place</span>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-icon">🍽️</div>
+                <h3>Menu Management</h3>
+                <p>Add menu items, manage categories, update descriptions and prices.</p>
+                <a href="/owner/menu" class="btn">
+                    Manage Menu →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👨‍🍳</div>
+                <h3>Kitchen Dashboard</h3>
+                <p>Monitor incoming orders and update food preparation status.</p>
+                <a href="/cafe/<%= encodeURIComponent(cafe_slug) %>/kitchen" class="btn">
+                    Open Kitchen →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🪑</div>
+                <h3>Tables & QR Codes</h3>
+                <p>Create tables and generate individual QR codes for your café.</p>
+                <a href="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/tables" class="btn">
+                    Manage Tables →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Reports & Analytics</h3>
+                <p>Track café sales, revenue and popular menu items through your reports.</p>
+                <a href="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/reports" class="btn">
+                    View Analytics →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Staff Management</h3>
+                <p>Create staff accounts and manage employee access.</p>
+                <a href="/cafe/<%= encodeURIComponent(cafe_slug) %>/owner/staff" class="btn">
+                    Manage Staff →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <%= cafe.name %> · Powered by Dineli
+    </footer>
+
+</main>
+
+</body>
+</html>

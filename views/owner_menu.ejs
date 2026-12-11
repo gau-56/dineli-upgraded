@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Management | Dineli</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --brown: #39251d;
+    --brown-light: #634536;
+    --cream: #f7f3ec;
+    --white: #fffdf9;
+    --caramel: #b78a62;
+    --sage: #71816b;
+    --red: #b94b42;
+    --border: #e9e0d5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+}
+
+header {
+    background: var(--brown);
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: #d7b18c;
+}
+
+header a {
+    color: #f2e8dc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 0 0 8px;
+}
+
+.page-heading p {
+    color: #88796e;
+    margin-bottom: 28px;
+}
+
+.panel {
+    background: var(--white);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(57,37,29,.04);
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin: 14px 0 7px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    font: inherit;
+    color: var(--brown);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #d7b18c;
+    border-color: var(--caramel);
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 14px;
+}
+
+.primary {
+    background: var(--brown);
+    color: white;
+}
+
+.primary:hover { background: var(--brown-light); }
+
+.edit-btn {
+    background: #eee4d7;
+    color: var(--brown);
+}
+
+.toggle-btn {
+    background: #e8eee4;
+    color: #52664c;
+}
+
+.unavailable-btn {
+    background: #f7e7e3;
+    color: var(--red);
+}
+
+.delete-btn {
+    background: #f7e7e3;
+    color: var(--red);
+}
+
+.message {
+    padding: 12px 15px;
+    background: #e8eee4;
+    color: #52664c;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.item:last-child { border-bottom: none; }
+
+.item-info { flex: 1; min-width: 180px; }
+
+.item h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+}
+
+.item p {
+    margin: 8px 0;
+    color: #88796e;
+    font-size: 14px;
+}
+
+.category {
+    display: inline-block;
+    background: #f0e7dc;
+    color: #76543c;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.price {
+    color: var(--brown);
+    font-weight: 700;
+    font-size: 17px;
+    margin-top: 9px;
+}
+
+.status {
+    display: inline-block;
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    margin-top: 9px;
+}
+
+.status.available {
+    background: #e8eee4;
+    color: #52664c;
+}
+
+.status.unavailable {
+    background: #f7e7e3;
+    color: var(--red);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+}
+
+.actions form { margin: 0; }
+
+.actions .btn { margin-top: 0; }
+
+.edit-form {
+    display: none;
+    background: #faf6f0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 12px;
+}
+
+.edit-form.open { display: block; }
+
+.empty {
+    padding: 35px 10px;
+    text-align: center;
+    color: #88796e;
+}
+
+footer {
+    text-align: center;
+    color: #968579;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width:650px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .item { align-items: flex-start; flex-direction: column; }
+    .page-heading h1 { font-size: 29px; }
+    .panel { padding: 20px; }
+    header { padding: 18px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Dineli<span>.</span></div>
+    <a href="/owner/dashboard">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Menu Management</h1>
+        <p>Manage your café's dishes, prices and availability.</p>
+    </div>
+
+    <section class="panel">
+        <h2>Add New Item</h2>
+
+        <% const messages = getFlashedMessages(); %>
+        <% for (const message of messages) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+
+        <form method="POST" action="/owner/menu">
+            <div class="form-grid">
+                <div>
+                    <label>Item Name</label>
+                    <input type="text" name="name" placeholder="e.g. Cappuccino" required>
+                </div>
+
+                <div>
+                    <label>Category</label>
+                    <input type="text" name="category" placeholder="Coffee, Snacks..." required>
+                </div>
+
+                <div>
+                    <label>Price (₹)</label>
+                    <input type="number" name="price" min="0.01" step="0.01" placeholder="150" required>
+                </div>
+            </div>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your menu item"></textarea>
+
+            <button class="btn primary" type="submit">+ Add Menu Item</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Your Menu (<%= items.length %> items)</h2>
+
+        <% if (items && items.length) { %>
+            <% for (const item of items) { %>
+
+                <div class="item">
+                    <div class="item-info">
+                        <h3><%= item.name %></h3>
+                        <span class="category"><%= item.category_name || "Uncategorized" %></span>
+                        <p><%= item.description || "No description available." %></p>
+                        <div class="price">₹<%= Number(item.price).toFixed(2) %></div>
+
+                        <% if (item.is_available) { %>
+                            <span class="status available">● Available</span>
+                        <% } else { %>
+                            <span class="status unavailable">● Unavailable</span>
+                        <% } %>
+                    </div>
+
+                    <div class="actions">
+
+                        <button type="button" class="btn edit-btn"
+                            onclick="toggleEdit('edit-<%= item.id %>')">
+                            Edit
+                        </button>
+
+                        <form method="POST"
+                            action="/owner/menu/toggle/<%= item.id %>">
+                            <button class="btn toggle-btn" type="submit">
+                                <% if (item.is_available) { %>
+                                    Mark Unavailable
+                                <% } else { %>
+                                    Mark Available
+                                <% } %>
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                            action="/owner/menu/delete/<%= item.id %>"
+                            onsubmit="return confirm('Are you sure you want to delete this item?');">
+                            <button class="btn delete-btn" type="submit">Delete</button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <div class="edit-form" id="edit-<%= item.id %>">
+                    <h3>Edit <%= item.name %></h3>
+
+                    <form method="POST"
+                        action="/owner/menu/edit/<%= item.id %>">
+
+                        <div class="form-grid">
+                            <div>
+                                <label>Item Name</label>
+                                <input type="text" name="name"
+                                    value="<%= item.name %>" required>
+                            </div>
+
+                            <div>
+                                <label>Category</label>
+                                <input type="text" name="category"
+                                    value="<%= item.category_name || '' %>" required>
+                            </div>
+
+                            <div>
+                                <label>Price (₹)</label>
+                                <input type="number" name="price"
+                                    value="<%= item.price %>" min="0.01"
+                                    step="0.01" required>
+                            </div>
+                        </div>
+
+                        <label>Description</label>
+                        <textarea name="description"><%= item.description || '' %></textarea>
+
+                        <button class="btn primary" type="submit">Save Changes</button>
+                        <button class="btn edit-btn" type="button"
+                            onclick="toggleEdit('edit-<%= item.id %>')">
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+
+            <% } %>
+        <% } else { %>
+            <div class="empty">
+                <h3>Your menu is empty</h3>
+                <p>Add your first menu item using the form above.</p>
+            </div>
+        <% } %>
+    </section>
+
+</div>
+
+<footer>
+    Dineli · Scan, Order, Repeat
+</footer>
+
+<script>
+function toggleEdit(id) {
+    const form = document.getElementById(id);
+    form.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "DINELI",
+  "description": "Scan. Order. Repeat. Smart Restaurant & Café Management SaaS with QR ordering, live kitchen display, analytics, and Dineli Intelligence.",
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
